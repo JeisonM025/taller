@@ -58,6 +58,7 @@ public class Cuentabancaria {
 
     public double Ingresar(int n){
         double suma= n + saldo;
+        saldo+=n;
         return suma;
     }
 
@@ -66,7 +67,8 @@ public class Cuentabancaria {
         if (r>saldo){
             System.out.println("Saldo insuficiente");
         }else{
-            resta= r - saldo;
+            resta= saldo-r;
+            saldo-=r;
         }
         return resta;
     }
@@ -74,6 +76,8 @@ public class Cuentabancaria {
         System.out.println("Saldo actual: "+ saldo);
         double porcentje= saldo* 0.2;
         System.out.println("20% de su saldo: " + porcentje);
+        double ext = saldo-porcentje;
+        saldo-=porcentje;
         System.out.println("Saldo despues de retiro: "+ saldo);
     }
 
